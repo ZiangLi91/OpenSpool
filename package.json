@@ -1,0 +1,19 @@
+{
+  "name": "openspool",
+  "version": "0.1.0",
+  "description": "水滴轮线杯设计器：三维预览、转动惯量、应力云图、工程图和加工程序",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "delaunator": "^5.1.0",
+    "esbuild": "^0.25.0",
+    "replicad": "^1.2.2",
+    "replicad-opencascadejs": "^1.2.1",
+    "three": "^0.188.0"
+  },
+  "license": "MIT"
+}

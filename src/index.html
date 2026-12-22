@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenSpool 线杯设计器</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+  <h1>OpenSpool <span>水滴轮线杯设计器</span></h1>
+  <p id="notice">默认尺寸是假设值，不对应任何实物。计算未经实物校准，图纸和加工程序都要由懂工艺的人核对后才能使用。</p>
+</header>
+<main>
+  <section id="stage" aria-label="三维预览">
+    <div id="view"></div>
+    <div id="tools">
+      <div class="seg" role="group" aria-label="线杯状态">
+        <button id="showEmpty" aria-pressed="false">空杯</button><button id="showFull" aria-pressed="true">满线</button>
+      </div>
+      <button id="cut" aria-pressed="false">剖开看</button>
+      <button id="reset">复位视角</button>
+      <div id="colors" role="group" aria-label="线杯颜色"></div>
+    </div>
+    <div id="legend" hidden><b>等效应力 MPa</b><div id="bar"></div><div id="ticks"></div></div>
+    <div id="problem" role="alert" hidden></div>
+  </section>
+  <section id="results" aria-label="计算结果">
+    <dl id="numbers"></dl>
+    <div id="compare"><button id="pin">把当前方案设为对比基准</button><button id="unpin" hidden>取消对比</button><span id="pinNote"></span></div>
+    <ul id="warnings" aria-live="polite"></ul>
+    <figure><svg id="section" role="img" aria-label="线杯剖面图"></svg><figcaption>剖面图（上半部分），单位 mm。虚线框是孔，相邻错开的孔也投影在这里。只供查看，不是加工图。</figcaption></figure>
+  </section>
+  <aside id="side">
+    <div id="tabs" role="tablist" aria-label="功能">
+      <button role="tab" id="tab-size" aria-selected="true" aria-controls="controls">尺寸</button>
+      <button role="tab" id="tab-stress" aria-selected="false" aria-controls="panel-stress">应力</button>
+      <button role="tab" id="tab-make" aria-selected="false" aria-controls="panel-make">图纸和加工</button>
+    </div>
+    <form id="controls" class="panel" role="tabpanel" aria-label="尺寸调整"></form>
+    <div id="panel-stress" class="panel" role="tabpanel" aria-label="应力模拟" hidden></div>
+    <div id="panel-make" class="panel" role="tabpanel" aria-label="图纸和加工" hidden></div>
+  </aside>
+</main>
+<dialog id="sheet"><div id="sheetTools"><b>工程图预览</b><button id="sheetClose">关闭</button></div><div id="sheetView"></div></dialog>
+<script type="text/plain" id="worker-code">/*WORKER*/</script>
+<script type="text/plain" id="cad-wasm">/*WASM*/</script>
+<script>/*JS*/</script>
+</body>
+</html>
